@@ -80,9 +80,11 @@ def main():
         lzma.compress(bytes(packed), preset=9 | lzma.PRESET_EXTREME)
     ).decode()
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tables.txt")
+    # Single long line: the loader in main.py strips all whitespace
+    # (b"".join(data.split())) before base85-decoding, so line breaks
+    # carry no information and are omitted entirely.
     with open(out, "w") as fh:
-        for i in range(0, len(encoded), 100):
-            fh.write(encoded[i:i + 100] + "\n")
+        fh.write(encoded + "\n")
     print("wrote", out, os.path.getsize(out), "bytes")
 
 

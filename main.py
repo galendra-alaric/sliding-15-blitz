@@ -83,7 +83,8 @@ def _psi(tile):
 # Table loading.  tables.txt holds, for each partition in order and each
 # group in order, the nibble-packed residual table (8388608 bytes for a
 # 5-tile group, 524288 for a 4-tile group, 32768 for a 3-tile group),
-# LZMA-compressed, base85 text.
+# LZMA-compressed, base85 text on a single long line.  The loader strips
+# all whitespace before decoding, so the exact line layout is irrelevant.
 # A group table is indexed by blank + sum(position(tile_j) << (4*(j+1))).
 # --------------------------------------------------------------------------
 
